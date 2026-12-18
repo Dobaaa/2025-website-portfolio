@@ -22,40 +22,28 @@ const Hero = () => {
     "Hi! I'm Ahmed Jamal, a Software Engineer & Salesforce Developer based in Egypt.";
   const subtitleDelay = Math.max(heroTitle.split(" ").length - 1, 0) * 0.2 + 1;
   const cvUrl = mediaUrl(settings?.cv_path) || "/Ahmed Jamal Hussien.pdf";
-  const heroImage = heroReady
-    ? mediaUrl(settings?.hero_image) || "/dobaz.png"
-    : "";
-  const [photoSrc, setPhotoSrc] = useState("");
+  const heroImage = mediaUrl(settings?.hero_image) || "/dobaz.png";
+  const [photoSrc, setPhotoSrc] = useState("/dobaz.png");
   const [photoVisible, setPhotoVisible] = useState(false);
 
   useEffect(() => {
-    if (!heroImage) {
-      setPhotoSrc("");
-      setPhotoVisible(false);
-      return;
-    }
-
     let active = true;
-    let showFrame = 0;
     const image = new Image();
     image.decoding = "async";
     const reveal = () => {
       if (!active) return;
       setPhotoSrc(heroImage);
-      showFrame = window.requestAnimationFrame(() => {
-        showFrame = window.requestAnimationFrame(() => {
-          if (active) setPhotoVisible(true);
-        });
+      requestAnimationFrame(() => {
+        if (active) setPhotoVisible(true);
       });
     };
     image.onload = reveal;
     image.onerror = reveal;
     image.src = heroImage;
-    if (image.complete) reveal();
+    if (image.complete && image.naturalWidth > 0) reveal();
 
     return () => {
       active = false;
-      window.cancelAnimationFrame(showFrame);
     };
   }, [heroImage]);
 

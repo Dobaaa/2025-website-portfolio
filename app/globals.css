@@ -96,7 +96,7 @@
 .doba-photo {
   position: absolute;
   left: 50%;
-  top: 20px;
+  top: 100px;
   transform: translateX(-50%);
   width: auto;
   height: 66vh;
@@ -105,7 +105,7 @@
   object-position: center top;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.9s ease-out;
+  transition: opacity 0.45s ease-out;
 }
 
 @media (min-width: 768px) {
