@@ -96,7 +96,7 @@
 .doba-photo {
   position: absolute;
   left: 50%;
-  top: 100px;
+  top: 90px;
   transform: translateX(-50%);
   width: auto;
   height: 66vh;
